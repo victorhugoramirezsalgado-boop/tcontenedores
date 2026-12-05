@@ -1,0 +1,13 @@
+{
+  "actualizado": "2026-12-05",
+  "nota": "Para actualizar: cambia las cifras de este archivo cuando la fuente publique un dato nuevo. © 2026 Víctor Hugo Ramírez Salgado, autor y titular.",
+  "puertos": [
+    {"puerto":"Manzanillo","pais":"México","lat":19.06,"lon":-104.30,"teu":3893357,"anio":2025,"var":-0.008,"lugarTop100":58,"web":"https://www.puertomanzanillo.com.mx","fuente":"Lloyd's List One Hundred Ports 2026"},
+    {"puerto":"Lázaro Cárdenas","pais":"México","lat":17.94,"lon":-102.18,"teu":2616770,"anio":2025,"var":0.087,"lugarTop100":85,"web":"https://www.puertolazarocardenas.com.mx","fuente":"Lloyd's List One Hundred Ports 2026"},
+    {"puerto":"Veracruz","pais":"México","lat":19.20,"lon":-96.13,"teu":1299337,"anio":2025,"var":null,"lugarTop100":null,"web":"https://www.puertodeveracruz.com.mx","fuente":"The Logistics World con datos de SEMAR (2026)"},
+    {"puerto":"Altamira","pais":"México","lat":22.48,"lon":-97.87,"teu":887101,"anio":2025,"var":-0.035,"lugarTop100":null,"web":"https://www.puertoaltamira.com.mx","fuente":"The Logistics World con datos de SEMAR (2026)"},
+    {"puerto":"Ensenada","pais":"México","lat":31.85,"lon":-116.63,"teu":427499,"anio":2025,"var":-0.017,"lugarTop100":null,"web":"https://www.puertoensenada.com.mx","fuente":"ASIPONA Ensenada, Indicadores del objetivo (2026)"},
+    {"puerto":"Long Beach","pais":"Estados Unidos","lat":33.75,"lon":-118.21,"teu":9881595,"anio":2025,"var":0.024,"lugarTop100":null,"web":"https://polb.com","fuente":"gCaptain (2026), con datos del Puerto de Long Beach"},
+    {"puerto":"Le Havre","pais":"Francia","lat":49.48,"lon":0.11,"teu":3200000,"anio":2025,"var":null,"lugarTop100":null,"web":"https://www.haropaport.com","fuente":"AJOT Top 100 Container Ports 2026 (cifra redondeada)"}
+  ]
+}

@@ -12,7 +12,8 @@
 <meta property="og:title" content="Trazabilidad de contenedores"><meta property="og:description" content="Trazabilidad binacional de estructuras tipo contenedor, de Ensenada a Long Beach">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=7">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="estilo.css?v=8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Trazabilidad de contenedores", "description": "Sistema y propuesta de rastreo e inventario de estructuras tipo contenedor (marítimas, ferroviarias y cajas secas), con corredor binacional Ensenada–Long Beach. Obra de Víctor Hugo Ramírez Salgado.", "url": "https://tcontenedores.com/", "author": {"@type": "Person", "name": "Víctor Hugo Ramírez Salgado", "url": "https://victorhugoramirezsalgado.com"}, "copyrightHolder": {"@type": "Person", "name": "Víctor Hugo Ramírez Salgado"}, "copyrightYear": 2026, "inLanguage": "es"}</script>
 <link rel="alternate" type="application/rss+xml" title="Registro de actualizaciones · Víctor Hugo Ramírez Salgado" href="https://victorhugoramirezsalgado.com/registro.xml">
 </head>
@@ -45,11 +46,14 @@
           <li><a href="#est-corredor">Estadística del corredor</a></li>
           <li><a href="#est-mexico">Puertos de México, 2020–2025</a></li>
           <li><a href="#est-top100">Top 100 mundial (Lloyd's List)</a></li>
+          <li><a href="#est-mapa">Mapa mundial de puertos</a></li>
+          <li><a href="#est-vivo">Mundo en vivo: buques en tiempo real</a></li>
+          <li><a href="#est-fuentes">Fuentes oficiales en línea</a></li>
         </ol></li>
       <li><a href="#propuesta">La propuesta</a></li>
       <li><a href="#objetivos">Objetivos</a></li>
       <li><a href="#autoridades">Autoridades y organismos de referencia</a></li>
-      <li><a href="#registros">Registros © en Safe Creative</a></li>
+      <li><a href="#registros">Registros de Gran Hipertopía, por Víctor Hugo Ramírez Salgado</a></li>
       <li><a href="#nomenclaturas">Índice de nomenclaturas</a></li>
       <li><a href="#referencias">Referencias</a></li>
       <li><a href="#autor">Autor</a></li>
@@ -124,6 +128,34 @@
       </tbody>
     </table></div>
     <p class="nota">Los 100 principales puertos del mundo sumaron 792.2 millones de TEU en 2025, 6.3 % más que en 2024. Ensenada no figura en el ranking.</p>
+
+    <h3 id="est-mapa">Mapa mundial de puertos</h3>
+    <p>Cada punto es un puerto con su movimiento de contenedores. Verde: creció más de 1 %; amarillo: sin cambio significativo; rojo: bajó más de 1 %; gris: sin dato de variación. El tamaño del punto es proporcional al volumen. Pasa el cursor sobre un puerto para ver sus estadísticas y haz clic para abrir su sitio oficial; en celular, el primer toque muestra el recuadro y el segundo abre el sitio.</p>
+    <div id="mapa-puertos" class="mapa" role="region" aria-label="Mapa mundial de puertos"></div>
+    <div class="datos-envoltura"><table class="datos">
+      <thead><tr><th>País</th><th>Puerto</th><th>TEU</th><th>Variación</th><th>Año</th></tr></thead>
+      <tbody id="tabla-paises"></tbody>
+    </table></div>
+    <p class="nota">Datos actualizados al <span id="mapa-fecha"></span>. Las cifras se cargan del archivo <code>datos/puertos.json</code>, que se actualiza cada vez que una fuente oficial publica un dato nuevo.</p>
+
+    <h3 id="est-vivo">Mundo en vivo: buques en tiempo real</h3>
+    <p>Posición de los buques según el Sistema de Identificación Automática (AIS), centrada en el corredor Ensenada – Long Beach. Puedes mover y acercar el mapa a cualquier puerto del mundo.</p>
+    <div class="vivo"><script>var width="100%";var height="420";var latitude="32.6";var longitude="-117.5";var zoom="6";var names=true;</script><script src="https://www.vesselfinder.com/aismap.js"></script></div>
+    <p class="nota">Mapa en vivo proporcionado por VesselFinder. Para una vista alternativa, consulta <a href="https://www.marinetraffic.com/es/ais/home/centerx:-117.5/centery:32.6/zoom:7" target="_blank" rel="noopener">MarineTraffic</a>.</p>
+
+    <h3 id="est-fuentes">Fuentes oficiales en línea</h3>
+    <p>Organismos que publican estadísticas portuarias. Algunos actualizan sus datos en línea y otros solo publican informes en PDF de forma mensual o anual; cada nueva publicación se incorpora a esta página.</p>
+    <ul class="tabla">
+      <li><b>SEMAR · Coordinación General de Puertos y Marina Mercante</b><a href="https://www.gob.mx/semar/acciones-y-programas/estadisticas-portuarias" target="_blank" rel="noopener">Estadísticas portuarias de México ↗</a></li>
+      <li><b>ASIPONA Ensenada</b><a href="https://www.puertoensenada.com.mx" target="_blank" rel="noopener">Informes estadísticos mensuales ↗</a></li>
+      <li><b>ONU · UNCTAD</b><a href="https://unctadstat.unctad.org" target="_blank" rel="noopener">UNCTADstat: movimiento portuario de contenedores por país ↗</a></li>
+      <li><b>ONU · CEPAL</b><a href="https://www.cepal.org" target="_blank" rel="noopener">Ranking portuario de América Latina y el Caribe ↗</a></li>
+      <li><b>OEA · Comisión Interamericana de Puertos (CIP)</b><a href="https://portalcip.org" target="_blank" rel="noopener">Portal de la CIP ↗</a></li>
+      <li><b>Organización Marítima Internacional (OMI)</b><a href="https://www.imo.org/es" target="_blank" rel="noopener">imo.org ↗</a></li>
+      <li><b>Lloyd's List</b><a href="https://www.lloydslist.com/one-hundred-container-ports-2026" target="_blank" rel="noopener">One Hundred Container Ports ↗</a></li>
+      <li><b>Journal of Commerce (JOC)</b><a href="https://www.joc.com" target="_blank" rel="noopener">Top 50 Global Container Ports ↗</a></li>
+      <li><b>Puerto de Long Beach</b><a href="https://polb.com" target="_blank" rel="noopener">Estadísticas del puerto ↗</a></li>
+    </ul>
   </section>
 
   <section id="propuesta"><h2>La propuesta</h2><ul class="puntos">
@@ -139,9 +171,19 @@
   <section id="autoridades"><h2>Autoridades y organismos de referencia</h2>
     <p>SEMAR, Coordinación General de Puertos y Marina Mercante, ANAM, CIP-OEA, Organización Mundial de Aduanas y Organización Mundial del Comercio.</p></section>
 
-  <section id="registros"><h2>Registros © en Safe Creative</h2>
-    <p class="nota">Toca un número para ver su certificado.</p>
-    <ul class="tabla"><li><span>Propuesta de regulación · trazabilidad nacional de contenedores</span><a href="https://www.safecreative.org/work/2610317507741" target="_blank" rel="noopener"><code>2610317507741</code> ↗</a></li></ul></section>
+  <section id="registros"><h2>Registros de Gran Hipertopía, por Víctor Hugo Ramírez Salgado</h2>
+    <p>Obras registradas por su autor y titular en Safe Creative y trámites ante el Instituto Mexicano de la Propiedad Industrial (IMPI). Toca un número para ver su certificado.</p>
+    <ul class="tabla">
+      <li><span>Colección «Hipertopía» en Safe Creative (todas las obras del autor)</span><a href="https://www.safecreative.org/user/2602145354093" target="_blank" rel="noopener"><code>2612010088718</code> ↗</a></li>
+      <li><span>Propuesta de regulación · trazabilidad nacional de contenedores</span><a href="https://www.safecreative.org/work/2610317507741" target="_blank" rel="noopener"><code>2610317507741</code> ↗</a></li>
+      <li><span>Trazabilidad de ortoedros</span><a href="https://www.safecreative.org/work/2611207707425" target="_blank" rel="noopener"><code>2611207707425</code> ↗</a></li>
+      <li><span>Conotopía · rama de contenedores y logística</span><a href="https://www.safecreative.org/work/2612017820601" target="_blank" rel="noopener"><code>2612017820601</code> ↗</a></li>
+      <li><span>Hipertopía · matriz de proyectos</span><a href="https://www.safecreative.org/work/2612017820564" target="_blank" rel="noopener"><code>2612017820564</code> ↗</a></li>
+      <li><span>ContenedorEns© · nombre y logotipo</span><a href="https://www.safecreative.org/work/2609046908752" target="_blank" rel="noopener"><code>2609046908752</code> ↗</a></li>
+      <li><span>Arsa Bodegas© · nombre y logotipo</span><a href="https://www.safecreative.org/work/2609046908806" target="_blank" rel="noopener"><code>2609046908806</code> ↗</a></li>
+      <li><span>Cartera de dominios y sitios web del autor</span><a href="https://www.safecreative.org/work/2611017524083" target="_blank" rel="noopener"><code>2611017524083</code> ↗</a></li>
+      <li><span>IMPI · marca SOSistem™, clase 9 (en trámite)</span><code>Exp. 3741790</code></li>
+    </ul></section>
 
   <section id="nomenclaturas"><h2>Índice de nomenclaturas</h2>
     <ul class="tabla">
@@ -181,12 +223,14 @@
 
   <nav class="red" aria-label="Proyectos relacionados"><a href="https://victorhugoramirezsalgado.com">Víctor Hugo Ramírez Salgado</a><a href="https://sosistem.com">SOSistem™</a><a href="https://cubo33.com">El Cubo de la Comunicación (33)©</a><a href="https://codigocubico.com">Código Cúbico©</a><a href="https://xn--econotopa-n5a.com">Econotopía©</a><a href="https://contenedorens.com">ContenedorEns©</a></nav>
   <footer>
-    <p>© 2026 Víctor Hugo Ramírez Salgado, autor y titular · Safe Creative 2610317507741. Todos los derechos reservados.</p>
+    <p>© 2026 Víctor Hugo Ramírez Salgado, autor y titular. Obra registrada en Safe Creative (2610317507741) y parte de la colección «Hipertopía» (2612010088718). Marca SOSistem™ en trámite ante el IMPI (expediente 3741790). Todos los derechos reservados. Consulta los <a href="#registros">registros de Gran Hipertopía</a>.</p>
     <p>Prohibida su reproducción total o parcial y su uso para entrenar inteligencia artificial sin autorización escrita del titular.</p>
     <p>Versión anterior (oscura): <a href="anterior/2026-12-05-oscuro/">anterior/2026-12-05-oscuro</a>.</p>
   </footer>
 </main>
 <script src="cubo.js"></script>
 <script src="sitio.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="mapa.js"></script>
 </body>
 </html>
