@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vista 3D y solicitud de cotización · Trazabilidad de contenedores</title>
+<meta name="description" content="Modelo 3D de estructuras tipo contenedor de 20 y 40 pies, con medidas ISO y formulario de solicitud de cotización. Obra de Víctor Hugo Ramírez Salgado.">
+<meta name="author" content="Víctor Hugo Ramírez Salgado">
+<meta name="theme-color" content="#1D4E6E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<!-- Página autónoma: todo el estilo y el código están aquí para poder copiarla tal cual a contenedorens.com -->
+<style>
+:root{--concha:#F8F5EE;--beige:#EDE3CF;--beige-o:#D9C9A8;--azul:#1D4E6E;--azul-o:#143A53;--gris:#5B6670;--negro:#2B2F33;--amarillo:#E2B33C;--verde:#3F7D5A;--rojo:#B5362A;--line:#D8D2C4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--concha);color:var(--negro);font:400 17px/1.6 "Archivo",system-ui,sans-serif}
+a{color:var(--azul)}
+.barra{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 20px;background:var(--azul);border-bottom:4px solid var(--amarillo);color:#fff}
+.regreso{color:#fff;text-decoration:none;font-weight:700;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:6px;padding:4px 10px;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.idioma{display:flex;align-items:center;gap:6px}
+.idioma select{font:inherit;font-size:14px;border-radius:6px;padding:4px 6px;max-width:150px}
+main{max-width:1040px;margin:0 auto;padding:0 20px 56px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.cabeza{margin:0 -20px;padding:26px 20px;background:var(--beige);border-bottom:1px solid var(--beige-o)}
+h1{margin:0;font-weight:800;font-stretch:115%;font-size:clamp(28px,5vw,46px);line-height:1.05;color:var(--azul-o);cursor:pointer}
+.sub{margin:8px 0 0;text-align:justify;max-width:68ch}
+#morse{color:var(--azul);font-size:14px;min-height:1.4em;word-break:break-word}
+h2{font-weight:800;font-size:clamp(22px,3.2vw,28px);color:var(--azul-o);margin:36px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--amarillo);display:inline-block}
+.rejilla{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}
+@media (max-width:760px){.rejilla{grid-template-columns:1fr}}
+/* Escena 3D */
+.escena{height:320px;perspective:900px;display:grid;place-items:center;background:linear-gradient(#F8F5EE,#EDE3CF);border:1px solid var(--line);border-radius:10px;touch-action:none;cursor:grab;overflow:hidden}
+.escena:active{cursor:grabbing}
+.caja{position:relative;transform-style:preserve-3d;transition:width .4s,height .4s}
+.cara{position:absolute;left:50%;top:50%;border:2px solid var(--azul-o);
+  background:repeating-linear-gradient(90deg,#2F6A8F 0 9px,#245777 9px 14px);box-shadow:inset 0 0 0 3px rgba(255,255,255,.18)}
+.cara.tapa,.cara.base{background:#245777}
+.cara.puertas{background:repeating-linear-gradient(90deg,#2F6A8F 0 9px,#245777 9px 14px),#2F6A8F}
+.cara.puertas::after{content:"";position:absolute;inset:6% 49.5% 6% 49.5%;background:var(--azul-o)}
+.cara .rot{position:absolute;bottom:8px;left:10px;font:700 13px/1 "Archivo",sans-serif;color:#fff;letter-spacing:.05em;background:rgba(0,0,0,.25);padding:3px 6px;border-radius:3px}
+.controles{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.b3d{font:inherit;font-weight:700;font-size:15px;cursor:pointer;border:1px solid var(--beige-o);background:#fff;color:var(--azul-o);border-radius:8px;padding:8px 14px;box-shadow:0 4px 0 var(--beige-o),0 6px 12px rgba(0,0,0,.08);transition:transform .12s}
+.b3d:hover{transform:translateY(-2px)}.b3d:active{transform:translateY(3px);box-shadow:0 1px 0 var(--beige-o)}
+.b3d[aria-pressed="true"]{background:var(--azul);color:#fff;border-color:var(--azul-o);box-shadow:0 4px 0 var(--azul-o)}
+.b3d.principal{background:var(--amarillo);color:var(--negro);border-color:#B98F24;box-shadow:0 4px 0 #B98F24}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{background:var(--azul);color:#fff;text-align:left;padding:7px 10px}
+td{padding:7px 10px;border-bottom:1px solid var(--line)}
+td.n{text-align:right;white-space:nowrap}
+.nota{font-size:14px;color:var(--gris);text-align:justify}
+.pendiente{text-decoration:underline dotted var(--rojo)}
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}
+input,select,textarea{font:inherit;font-weight:400;padding:9px 10px;border:1px solid var(--beige-o);border-radius:6px;background:var(--concha)}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.fila{grid-template-columns:1fr}}
+.envio{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--gris)}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="regreso" href="../">&larr; Regresar</a>
+  <label class="idioma">🌐 <select id="idioma" aria-label="Idioma"><option value="">Español</option>
+<optgroup label="ONU"><option value="en">English</option><option value="fr">Français</option><option value="ar">العربية</option><option value="zh-CN">中文</option><option value="ru">Русский</option></optgroup>
+<optgroup label="Europa"><option value="pt">Português</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="uk">Українська</option><option value="el">Ελληνικά</option><option value="sv">Svenska</option><option value="ro">Română</option><option value="ca">Català</option><option value="eu">Euskara</option><option value="gl">Galego</option></optgroup>
+<optgroup label="Asia"><option value="ja">日本語</option><option value="ko">한국어</option><option value="hi">हिन्दी</option><option value="vi">Tiếng Việt</option><option value="th">ไทย</option><option value="id">Bahasa Indonesia</option><option value="tr">Türkçe</option><option value="he">עברית</option><option value="fa">فارسی</option></optgroup>
+<optgroup label="Regionales"><option value="yua">Maya yucateco</option><option value="nhe">Náhuatl</option></optgroup></select></label>
+</header>
+<main>
+  <section class="cabeza">
+    <h1 data-morse="CONTENEDOR" title="Toca para oír en Morse">Vista 3D y solicitud de cotización</h1>
+    <p class="sub">Modelo tridimensional de una estructura tipo contenedor (marítima, ferroviaria o caja seca), con sus medidas de referencia y un formulario para solicitar cotización de venta, renta o modificación.</p>
+    <p id="morse" aria-live="polite"></p>
+  </section>
+
+  <h2>Modelo 3D</h2>
+  <div class="rejilla">
+    <div>
+      <div class="escena" id="escena" aria-label="Modelo 3D del contenedor. Arrastra para girarlo."><div class="caja" id="caja"></div></div>
+      <div class="controles" role="group" aria-label="Tamaño">
+        <button class="b3d" data-t="20" aria-pressed="true">20 pies</button>
+        <button class="b3d" data-t="40" aria-pressed="false">40 pies</button>
+        <button class="b3d" data-t="40hc" aria-pressed="false">40 pies High Cube</button>
+        <button class="b3d" id="girar" aria-pressed="true">Pausar giro</button>
+      </div>
+      <p class="nota">Arrastra con el dedo o el ratón para girar el modelo. Proporciones a escala según las medidas exteriores.</p>
+    </div>
+    <div>
+      <table aria-describedby="nota-medidas">
+        <thead><tr><th>Medida</th><th id="tit">20 pies</th></tr></thead>
+        <tbody>
+          <tr><td>Largo exterior</td><td class="n" id="m-l"></td></tr>
+          <tr><td>Ancho exterior</td><td class="n" id="m-a"></td></tr>
+          <tr><td>Alto exterior</td><td class="n" id="m-h"></td></tr>
+          <tr><td>Volumen interior aprox.</td><td class="n" id="m-v"></td></tr>
+          <tr><td>Equivalencia</td><td class="n" id="m-t"></td></tr>
+        </tbody>
+      </table>
+      <p class="nota" id="nota-medidas">Medidas exteriores conforme a la norma ISO 668 para contenedores serie 1. <span class="pendiente">El volumen interior es aproximado y varía según el fabricante.</span></p>
+    </div>
+  </div>
+
+  <h2>Solicitud de cotización</h2>
+  <form id="cot">
+    <div class="fila">
+      <label>Servicio<select name="servicio"><option>Venta</option><option>Renta</option><option>Modificación (casa, oficina, bodega)</option><option>Mini bodega (Arsa Bodegas)</option></select></label>
+      <label>Tamaño<select name="tamano" id="f-tam"><option value="20">20 pies</option><option value="40">40 pies</option><option value="40hc">40 pies High Cube</option></select></label>
+    </div>
+    <div class="fila">
+      <label>Cantidad<input name="cantidad" type="number" min="1" value="1" required></label>
+      <label>Ciudad de entrega<input name="ciudad" placeholder="Ensenada, B. C." required></label>
+    </div>
+    <div class="fila">
+      <label>Nombre<input name="nombre" autocomplete="name" required></label>
+      <label>Teléfono o correo<input name="contacto" required></label>
+    </div>
+    <label>Comentarios<textarea name="comentarios" rows="3" placeholder="Uso, fecha requerida, modificaciones…"></textarea></label>
+    <div class="envio">
+      <button class="b3d principal" type="submit" data-via="wa">Enviar por WhatsApp</button>
+      <button class="b3d" type="submit" data-via="mail">Enviar por correo</button>
+    </div>
+    <p class="nota">Tus datos solo se usan para responder tu solicitud. Atención: ContenedorEns© y Arsa Bodegas©, Ensenada, B. C. · Tel. 646 227 0490.</p>
+  </form>
+
+  <footer>
+    <p>© 2026 Víctor Hugo Ramírez Salgado, autor y titular. ContenedorEns© · Arsa Bodegas© · Trazabilidad de contenedores. Todos los derechos reservados.</p>
+    <p>Prohibida su reproducción total o parcial y su uso para entrenar inteligencia artificial sin autorización escrita del titular.</p>
+  </footer>
+</main>
+<script>
+// © 2026 Víctor Hugo Ramírez Salgado — Vista 3D, cotización, Morse sonoro y selector de idiomas
+(() => {
+  const T = {
+    '20':  {n:'20 pies', l:6.058, a:2.438, h:2.591, v:'≈ 33 m³', t:'1 TEU'},
+    '40':  {n:'40 pies', l:12.192, a:2.438, h:2.591, v:'≈ 67 m³', t:'2 TEU'},
+    '40hc':{n:'40 pies High Cube', l:12.192, a:2.438, h:2.896, v:'≈ 76 m³', t:'2 TEU'}
+  };
+  const caja = document.getElementById('caja'), esc = document.getElementById('escena');
+  let rx = -18, ry = 32, auto = true, tipo = '20';
+  function arma(k){
+    tipo = k; const d = T[k]; const s = Math.min(26, (esc.clientWidth * 0.7) / d.l);
+    const L = d.l * s, A = d.a * s, H = d.h * s;
+    const caras = [
+      ['lado', L, H, `translate(-50%,-50%) translateZ(${A/2}px)`],
+      ['lado', L, H, `translate(-50%,-50%) rotateY(180deg) translateZ(${A/2}px)`],
+      ['puertas', A, H, `translate(-50%,-50%) rotateY(90deg) translateZ(${L/2}px)`],
+      ['frente', A, H, `translate(-50%,-50%) rotateY(-90deg) translateZ(${L/2}px)`],
+      ['tapa', L, A, `translate(-50%,-50%) rotateX(90deg) translateZ(${H/2}px)`],
+      ['base', L, A, `translate(-50%,-50%) rotateX(-90deg) translateZ(${H/2}px)`]
+    ];
+    caja.innerHTML = caras.map(([c,w,h,tr],i) => `<div class="cara ${c}" style="width:${w}px;height:${h}px;transform:${tr}">${i===0?'<span class="rot">VHRS U 000000 0 · '+d.n+'</span>':''}</div>`).join('');
+    const f = (m) => m.toFixed(3).replace('.', '.') + ' m';
+    document.getElementById('tit').textContent = d.n;
+    document.getElementById('m-l').textContent = f(d.l);
+    document.getElementById('m-a').textContent = f(d.a);
+    document.getElementById('m-h').textContent = f(d.h);
+    document.getElementById('m-v').textContent = d.v;
+    document.getElementById('m-t').textContent = d.t;
+    document.querySelectorAll('[data-t]').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === k));
+    document.getElementById('f-tam').value = k;
+  }
+  const pinta = () => { caja.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`; };
+  (function ciclo(){ if (auto) { ry += 0.25; pinta(); } requestAnimationFrame(ciclo); })();
+  let x0 = null, y0 = null;
+  esc.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; esc.setPointerCapture(e.pointerId); });
+  esc.addEventListener('pointermove', e => { if (x0 === null) return; ry += (e.clientX - x0) * 0.5; rx -= (e.clientY - y0) * 0.5; rx = Math.max(-80, Math.min(80, rx)); x0 = e.clientX; y0 = e.clientY; pinta(); });
+  esc.addEventListener('pointerup', () => { x0 = y0 = null; });
+  document.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => arma(b.dataset.t)));
+  document.getElementById('f-tam').addEventListener('change', e => arma(e.target.value));
+  const g = document.getElementById('girar');
+  g.addEventListener('click', () => { auto = !auto; g.textContent = auto ? 'Pausar giro' : 'Reanudar giro'; g.setAttribute('aria-pressed', auto); });
+  window.addEventListener('resize', () => arma(tipo));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { auto = false; g.textContent = 'Reanudar giro'; g.setAttribute('aria-pressed', 'false'); }
+  arma('20'); pinta();
+
+  // Cotización: arma el mensaje y lo abre en WhatsApp o en el correo
+  let via = 'wa';
+  document.querySelectorAll('[data-via]').forEach(b => b.addEventListener('click', () => { via = b.dataset.via; }));
+  document.getElementById('cot').addEventListener('submit', e => {
+    e.preventDefault(); const d = Object.fromEntries(new FormData(e.target));
+    const txt = `Solicitud de cotización\nServicio: ${d.servicio}\nTamaño: ${T[d.tamano].n}\nCantidad: ${d.cantidad}\nCiudad de entrega: ${d.ciudad}\nNombre: ${d.nombre}\nContacto: ${d.contacto}\nComentarios: ${d.comentarios || '—'}\nOrigen: ${location.hostname}`;
+    if (via === 'wa') window.open('https://wa.me/526462270490?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+    else location.href = 'mailto:info@tcontenedores.com?subject=' + encodeURIComponent('Solicitud de cotización') + '&body=' + encodeURIComponent(txt);
+  });
+
+  // Morse sonoro al tocar
+  const M = {A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..'};
+  let ctx = null, sonando = false;
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-morse]'); if (!el || sonando) return;
+    try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); } catch (er) { return; }
+    const cod = el.dataset.morse.split('').map(c => M[c] || '').join(' ');
+    document.getElementById('morse').textContent = cod; sonando = true;
+    const u = 0.07; let t = ctx.currentTime + 0.05;
+    for (const s of cod) {
+      if (s === ' ') { t += 2 * u; continue; }
+      const o = ctx.createOscillator(), gn = ctx.createGain(), dd = s === '.' ? u : 3 * u;
+      o.frequency.value = 620; o.connect(gn); gn.connect(ctx.destination);
+      gn.gain.setValueAtTime(0.25, t); gn.gain.setValueAtTime(0, t + dd); o.start(t); o.stop(t + dd); t += dd + u;
+    }
+    setTimeout(() => { sonando = false; }, (t - ctx.currentTime) * 1000);
+  });
+
+  // Selector de idiomas (traducción automática)
+  document.getElementById('idioma').addEventListener('change', e => {
+    const l = e.target.value; if (!l) return;
+    const host = location.hostname.replace(/-/g, '--').replace(/\./g, '-');
+    location.href = `https://${host}.translate.goog${location.pathname}?_x_tr_sl=es&_x_tr_tl=${l}&_x_tr_hl=${l}`;
+  });
+})();
+</script>
+</body>
+</html>
