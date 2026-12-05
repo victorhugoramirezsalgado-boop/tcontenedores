@@ -1,11 +1,11 @@
-Trazabilidad de contenedores©
+Trazabilidad de contenedores©.
 
-Trazabilidad binacional de estructuras tipo contenedor, corredor Ensenada–Long Beach
+Trazabilidad binacional de estructuras tipo contenedor, corredor Ensenada–Long Beach.
 
-Autor y titular: Víctor Hugo Ramírez Salgado (VHRS)
-Estado: en desarrollo
+Autor y titular: Víctor Hugo Ramírez Salgado (VHRS).
+Estado: en desarrollo.
 
-Descripción
+Descripción.
 
 Este repositorio contiene el sitio web y la propuesta del sistema de trazabilidad e inventario de estructuras tipo contenedor. El término se usa en sentido amplio: comprende la estructura con forma de ortoedro (prisma rectangular) común al contenedor marítimo, al ferroviario y a la caja seca, incluidos los módulos fabricados de origen para vivienda, oficina, comercio o almacenamiento.
 
