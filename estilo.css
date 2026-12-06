@@ -110,3 +110,11 @@ section p,section li,.nota,.refs li,.lema{text-align:justify;hyphens:auto;-webki
 .leaflet-tooltip{font:400 14px/1.45 "Archivo",sans-serif;border:1px solid var(--azul);box-shadow:0 4px 12px rgba(0,0,0,.15)}
 .sin-liga{color:var(--gris);cursor:default}
 .indice li>span.sin-liga::after{content:"";}
+
+/* Impresión carta: títulos siempre con su contenido, secciones sin cortar cuando caben */
+@media print{
+  h1,h2,h3{break-after:avoid;page-break-after:avoid}
+  section{break-inside:avoid;page-break-inside:avoid}
+  li,tr,figure,img,.tabla li{break-inside:avoid;page-break-inside:avoid}
+  .barra,.idioma,.vivo,.mapa{display:none}
+}
