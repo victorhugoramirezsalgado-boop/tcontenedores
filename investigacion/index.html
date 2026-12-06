@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Investigación y análisis portuario · Trazabilidad de contenedores</title>
+<meta name="description" content="Proyecto en desarrollo de Víctor Hugo Ramírez Salgado: estadística portuaria homologada, eficiencia de terminales y trazabilidad de contenedores y costos, base del Anteproyecto de Estándar Mexicano de Estadística Portuaria.">
+<meta name="author" content="Víctor Hugo Ramírez Salgado">
+<meta name="theme-color" content="#1D4E6E">
+<link rel="canonical" href="https://tcontenedores.com/investigacion/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css?v=8">
+</head>
+<body>
+<header class="barra">
+  <a class="marca" href="../" title="Regresar a tcontenedores.com">&larr; tcontenedores.com</a>
+  <label class="idioma">🌐 <select id="idioma" aria-label="Idioma"><option value="">Español</option>
+<optgroup label="ONU"><option value="en">English</option><option value="fr">Français</option><option value="ar">العربية</option><option value="zh-CN">中文</option><option value="ru">Русский</option></optgroup>
+<optgroup label="Europa"><option value="pt">Português</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="uk">Українська</option><option value="el">Ελληνικά</option><option value="sv">Svenska</option><option value="ro">Română</option><option value="ca">Català</option><option value="eu">Euskara</option><option value="gl">Galego</option></optgroup>
+<optgroup label="Asia"><option value="ja">日本語</option><option value="ko">한국어</option><option value="hi">हिन्दी</option><option value="vi">Tiếng Việt</option><option value="th">ไทย</option><option value="id">Bahasa Indonesia</option><option value="tr">Türkçe</option><option value="he">עברית</option><option value="fa">فارسی</option></optgroup>
+<optgroup label="Regionales"><option value="yua">Maya yucateco</option><option value="nhe">Náhuatl</option></optgroup></select></label>
+</header>
+<main data-nombre="Investigación y análisis portuario">
+  <section class="portada">
+    <p><code>tcontenedores.com/investigacion</code> <span class="estatus dev">Proyecto en desarrollo</span></p>
+    <h1 data-morse="INVESTIGACION" title="Toca para oír en Morse">Investigación y análisis portuario</h1>
+    <p class="lema">Estadística portuaria homologada, eficiencia de terminales y trazabilidad real de contenedores y de sus costos, de origen a destino. Línea de trabajo de Víctor Hugo Ramírez Salgado.</p>
+    <p class="morse-linea" id="morse" aria-live="polite"></p>
+  </section>
+
+  <nav class="indice" aria-label="Índice">
+    <h2>Índice</h2>
+    <ol>
+      <li><a href="#que-es">Qué es este proyecto</a></li>
+      <li><a href="#destinos">A qué se destina</a>
+        <ol>
+          <li><a href="#d-norma">Norma Oficial Mexicana o estándar</a></li>
+          <li><a href="#d-asesoria">Asesoría portuaria</a></li>
+          <li><a href="#d-academico">Investigación académica</a></li>
+          <li><a href="#d-institucional">Presentación institucional</a></li>
+        </ol></li>
+      <li><a href="#lineas">Líneas de investigación</a></li>
+      <li><a href="#avance">Primeros resultados: productividad del suelo</a></li>
+      <li><a href="#anteproyecto">Índice del anteproyecto y estado de cada anexo</a></li>
+      <li><a href="#autor">Perfil del autor</a></li>
+      <li><a href="#nomenclaturas">Índice de nomenclaturas</a></li>
+      <li><a href="#referencias">Referencias</a></li>
+    </ol>
+  </nav>
+
+  <section id="que-es"><h2>Qué es este proyecto</h2>
+    <p>Es un programa de investigación aplicada que reúne, en un solo lugar, el análisis de la estadística portuaria mexicana, la medición de la eficiencia de las terminales y la trazabilidad de las estructuras tipo contenedor y de los costos que generan en cada eslabón de la cadena logística. Su producto central es el <i>Anteproyecto de Estándar Mexicano de Estadística Portuaria y Trazabilidad de Contenedores</i>, versión 1.2.</p>
+    <p>El contenido de esta página es informativo y preliminar. Las cifras que aún no están confirmadas con fuente oficial aparecen marcadas como pendientes.</p></section>
+
+  <section id="destinos"><h2>A qué se destina</h2>
+    <div class="herr">
+      <a class="herr-i" id="d-norma" href="#anteproyecto"><b>1. Norma Oficial Mexicana o estándar</b><span>Anteproyecto para su inscripción ante el Comité Consultivo Nacional de Normalización de la Secretaría de Marina, conforme a la Ley de Infraestructura de la Calidad y su Reglamento.</span></a>
+      <a class="herr-i" id="d-asesoria" href="#lineas"><b>2. Asesoría portuaria</b><span>Diagnósticos de eficiencia por terminal, comparativas entre puertos y costeo de contenedores para administraciones portuarias, terminales, navieras e importadores.</span></a>
+      <a class="herr-i" id="d-academico" href="#avance"><b>3. Investigación académica</b><span>Base del proyecto de investigación doctoral y de los productos del perfil del autor ante SECIHTI (Rizoma), el SNII y ORCID.</span></a>
+      <a class="herr-i" id="d-institucional" href="#autor"><b>4. Presentación institucional</b><span>Ante autoridades federales (SEMAR, CGPMM, ANAM, IMT, INEGI), estatales y municipales, y organismos internacionales como la CIP-OEA.</span></a>
+    </div></section>
+
+  <section id="lineas"><h2>Líneas de investigación</h2><ul class="puntos">
+    <li><b>Estadística portuaria homologada.</b> Clasificación en tres niveles compatible con la Recomendación 21 de la ONU y la Directiva 2009/42/CE: granel líquido, granel sólido, contenedores, carga general y carga rodante. Los arribos de buques, los cruceros y los pasajeros se registran en módulos aparte, porque no son carga.</li>
+    <li><b>Eficiencia de terminales.</b> TEU por hectárea, por metro cuadrado, por metro de muelle y por grúa pórtico de muelle (STS), con los recintos separados en tierra y agua según los Programas Maestros de Desarrollo Portuario.</li>
+    <li><b>Comparativa internacional.</b> Cómo segregan su estadística portuaria México, Estados Unidos, América Latina, la Unión Europea y Asia, y cómo subdividirla para que ningún país resulte perjudicado.</li>
+    <li><b>Trazabilidad física y de costos.</b> Expediente por contenedor (ISO 6346) con tiempos, cargos por actor y nivel de gobierno, valor de la mercancía, costo del dinero en tránsito e inflación. Ver el <a href="../costos/">costeo por contenedor</a> y el <a href="../tablero/">tablero de trazabilidad</a>.</li>
+  </ul></section>
+
+  <section id="avance"><h2>Primeros resultados: productividad del suelo, 2025</h2>
+    <p>Contenedores movidos por metro cuadrado de terminal (cálculo ponderado: TEU de las terminales entre su superficie total). Referencia mundial: 2.48 TEU/m² (Drewry).</p>
+    <div class="datos-envoltura"><table class="datos">
+      <thead><tr><th>Puerto</th><th>Terminales</th><th>Superficie (ha)</th><th>TEU/m²</th><th>% vs. promedio mundial</th></tr></thead>
+      <tbody>
+        <tr><td>1.º Manzanillo</td><td class="n">4 (3 con superficie)</td><td class="n">106.9</td><td class="n">3.31</td><td class="n">133 %</td></tr>
+        <tr><td>2.º Ensenada</td><td class="n">1</td><td class="n">17.3</td><td class="n">2.47</td><td class="n">99.7 %</td></tr>
+        <tr><td>3.º Veracruz</td><td class="n">1</td><td class="n">63.4</td><td class="n">2.05</td><td class="n">83 %</td></tr>
+        <tr><td>4.º Lázaro Cárdenas</td><td class="n">2</td><td class="n">153.2</td><td class="n">1.71</td><td class="n">69 %</td></tr>
+        <tr class="total"><td>Total 4 puertos</td><td class="n">8</td><td class="n">340.8</td><td class="n">2.31</td><td class="n">93 %</td></tr>
+      </tbody></table></div>
+    <p class="nota">Preliminar. <span class="pendiente">Pendiente de verificar:</span> superficie de TIMSA (Manzanillo), TEU estimado de APM Terminals (Lázaro Cárdenas) y homologación de las bases de superficie con los Programas Maestros. Detalle por terminal en el Anexo C del anteproyecto.</p></section>
+
+  <section id="anteproyecto"><h2>Índice del anteproyecto y estado de cada anexo</h2>
+    <div class="datos-envoltura"><table class="datos">
+      <thead><tr><th>Documento</th><th>Carácter</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td>Cuerpo del anteproyecto</td><td>Normativo</td><td>Versión 1.1 (27 páginas)</td></tr>
+        <tr><td>A. Estadística portuaria</td><td>Normativo</td><td>Estructura preliminar</td></tr>
+        <tr><td>B. Trazabilidad (contenedores, mercancías, pasajeros)</td><td>Normativo</td><td>Borrador</td></tr>
+        <tr><td>C. Información técnica: maquinaria y equipo portuario</td><td>Informativo</td><td>Preliminar, versión 1.2</td></tr>
+        <tr><td>D. Sistema e interfaz</td><td>Normativo</td><td>Versión 1.2</td></tr>
+        <tr><td>E. Diccionario de datos</td><td>Normativo</td><td>Versión 1.2</td></tr>
+        <tr><td>F. Biblioteca portuaria y Archivo Maestro de Estadística Portuaria</td><td>Informativo</td><td>Versión 1.1</td></tr>
+        <tr><td>G. Oportunidad y carga de formatos: comparación</td><td>Informativo</td><td>Versión 1.1</td></tr>
+        <tr><td>H. Perfil del promovente</td><td>Informativo</td><td>Versión 1.1</td></tr>
+        <tr><td>I. Inventario de formatos y productos estadísticos públicos</td><td>Informativo</td><td>Versión 1.1</td></tr>
+        <tr><td>J. Indicadores de eficiencia por superficie y maquinaria</td><td>Informativo</td><td>Propuesta, versión 1.2</td></tr>
+      </tbody></table></div>
+    <p>Los documentos completos están disponibles para autoridades, instituciones académicas y organismos que los soliciten a <a href="mailto:info@tcontenedores.com">info@tcontenedores.com</a>. Se publicarán aquí una vez concluido su registro de autoría.</p></section>
+
+  <section id="autor"><h2>Perfil del autor</h2>
+    <p><b>Víctor Hugo Ramírez Salgado</b>: inventor, desarrollador, innovador y asesor portuario. Licenciado en Comercio Internacional y maestro en Administración de Empresas (CETYS Universidad), con 21 años en la industria marítimo-portuaria; de ellos, 12 en la Administración del Sistema Portuario Nacional Ensenada, donde elaboró la estadística portuaria oficial de Ensenada, El Sauzal y Costa Azul para la Coordinación General de Puertos y Marina Mercante (2012–2022).</p>
+    <p><a href="https://victorhugoramirezsalgado.com/cv/" target="_blank" rel="noopener">Currículum y contacto</a>, por autoría de Víctor Hugo Ramírez Salgado.</p></section>
+
+  <section id="nomenclaturas"><h2>Índice de nomenclaturas</h2>
+    <ul class="tabla">
+      <li><b>ASIPONA</b><span>Administración del Sistema Portuario Nacional</span></li>
+      <li><b>CCNN-SEMAR</b><span>Comité Consultivo Nacional de Normalización de la Secretaría de Marina</span></li>
+      <li><b>CGPMM</b><span>Coordinación General de Puertos y Marina Mercante</span></li>
+      <li><b>CIP-OEA</b><span>Comisión Interamericana de Puertos de la Organización de los Estados Americanos</span></li>
+      <li><b>IMT</b><span>Instituto Mexicano del Transporte</span></li>
+      <li><b>NOM</b><span>Norma Oficial Mexicana</span></li>
+      <li><b>ORCID</b><span>Identificador abierto de investigadores y colaboradores</span></li>
+      <li><b>Rizoma</b><span>Plataforma de SECIHTI para el currículum de investigadores</span></li>
+      <li><b>SECIHTI</b><span>Secretaría de Ciencia, Humanidades, Tecnología e Innovación</span></li>
+      <li><b>SNII</b><span>Sistema Nacional de Investigadoras e Investigadores</span></li>
+      <li><b>STS</b><span>Grúa pórtico de muelle (ship-to-shore), que carga y descarga contenedores del buque</span></li>
+      <li><b>TEU</b><span>Unidad equivalente a un contenedor de 20 pies</span></li>
+    </ul></section>
+
+  <section id="referencias"><h2>Referencias</h2>
+    <ul class="refs">
+      <li>Cluster Industrial. (2026, 13 de enero). <i>Manzanillo cierra 2025 como líder portuario con casi 4 millones de TEUs</i>. https://clusterindustrial.com.mx/manzanillo-cierra-2025-como-lider-portuario-con-casi-4-millones-de-teus/</li>
+      <li>Drewry Maritime Research, citado en The Maritime Executive. (2014). <i>Container terminal productivity benchmarks</i>. https://maritime-executive.com</li>
+      <li>Parlamento Europeo y Consejo de la Unión Europea. (2009). Directiva 2009/42/CE relativa a la relación estadística de los transportes marítimos de mercancías y pasajeros. <i>Diario Oficial de la Unión Europea</i>, L 141. https://eur-lex.europa.eu/eli/dir/2009/42/oj</li>
+      <li>Comisión Económica de las Naciones Unidas para Europa. (s. f.). <i>Recomendación 21: códigos para tipos de carga, embalajes y materiales de embalaje</i>. https://unece.org/trade/uncefact/cl-recommendations</li>
+      <li>The Logistics World. (2026, 10 de septiembre). <i>Principales puertos de México: cuántos son y cuánta carga mueven</i>. https://thelogisticsworld.com/comercio-internacional/principales-puertos-mexico-cuantos-son-cuanta-carga-mueven/</li>
+      <li>Cámara de Diputados del H. Congreso de la Unión. (2020). <i>Ley de Infraestructura de la Calidad</i>. https://www.diputados.gob.mx/LeyesBiblio/pdf/LICal.pdf</li>
+    </ul></section>
+
+  <footer>
+    <p>© 2026 Víctor Hugo Ramírez Salgado, autor y titular. Proyecto en desarrollo de Trazabilidad de contenedores (Safe Creative 2610317507741), colección «Hipertopía» (2612010088718). Todos los derechos reservados.</p>
+    <p>Prohibida su reproducción total o parcial y su uso para entrenar inteligencia artificial sin autorización escrita del titular. Actualizado el 6 de diciembre de 2026.</p>
+  </footer>
+</main>
+<script src="../sitio.js"></script>
+</body>
+</html>
