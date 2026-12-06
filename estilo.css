@@ -117,4 +117,6 @@ section p,section li,.nota,.refs li,.lema{text-align:justify;hyphens:auto;-webki
   section{break-inside:avoid;page-break-inside:avoid}
   li,tr,figure,img,.tabla li{break-inside:avoid;page-break-inside:avoid}
   .barra,.idioma,.vivo,.mapa{display:none}
+  .datos th,.datos td{white-space:normal}
+  .datos-envoltura{overflow:visible}
 }
