@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estadística portuaria · acceso privado</title><meta name="robots" content="noindex,nofollow,noarchive,noimageindex"><meta name="referrer" content="no-referrer">
+<!-- © 2026 Víctor Hugo Ramírez Salgado, autor y titular. Asistencia-IA: Claude (herramienta de asistencia). -->
+<style>
+*{box-sizing:border-box}body{margin:0;background:#E9DFC9;color:#2C3A32;font:16px/1.6 Inter,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.c{max-width:520px;margin:9vh auto;background:#FBF7EE;border:1px solid #C9A55A;border-radius:14px;padding:26px 24px}
+h1{font-size:22px;line-height:1.25;margin:0 0 10px}p{margin:0 0 12px;text-align:justify;hyphens:auto}
+label{font-weight:600;display:block;margin-bottom:6px}
+input{width:100%;font:16px ui-monospace,monospace;padding:12px;border:1px solid #8a8f8a;border-radius:10px;background:#fff;color:#2C3A32;-webkit-user-select:text;user-select:text}
+button{width:100%;margin-top:12px;min-height:48px;border:0;border-radius:10px;background:#2f6b4f;color:#FFFDF7;font:600 17px Inter,system-ui,sans-serif;box-shadow:0 4px 0 #1f4a36;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #1f4a36}button:disabled{opacity:.7}
+#e{color:#B3261E;font-weight:600;min-height:26px;margin-top:10px}.n{font-size:14px;color:#4a554d}a{color:#2f6b4f}
+main{max-width:1100px;margin:0 auto;padding:14px 8px 60px}canvas{display:block;width:100%;height:auto;margin:0 0 14px;border:1px solid #C9A55A;border-radius:6px;pointer-events:none}
+.o canvas{filter:blur(26px)}@media print{body *{display:none!important}body:after{content:"© Víctor Hugo Ramírez Salgado. Impresión no autorizada."}}
+</style></head><body>
+<form class="c" id="f"><h1>Estadística portuaria del Puerto de Ensenada, 1994–2025</h1>
+<p>Obra registrada de Víctor Hugo Ramírez Salgado. La consulta requiere su clave de Código Cúbico©, que se comprueba en este dispositivo y no se envía a ningún servidor.</p>
+<label for="k">Clave</label><input id="k" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" required>
+<button id="b">Entrar</button><div id="e" role="alert"></div>
+<p class="n">Para consultar la información, solicite autorización a su autor y titular: <a href="https://victorhugoramirezsalgado.com/#contacto">Víctor Hugo Ramírez Salgado</a>. © 2026, todos los derechos reservados; no puede emplearse para entrenamiento de IA.</p></form>
+<main id="m" hidden></main>
+<script>
+const $=i=>document.getElementById(i),hex=s=>new Uint8Array(s.match(/../g).map(x=>parseInt(x,16)));
+let K,D;const hoy=()=>new Date().toLocaleString('es-MX',{timeZone:'America/Tijuana'});
+async function hoja(n){const b=new Uint8Array(await(await fetch(String(n).padStart(2,'0')+'.bin')).arrayBuffer());
+ return createImageBitmap(new Blob([await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:new TextEncoder().encode(''+n)},K,b.slice(12))],{type:'image/jpeg'}))}
+function pinta(im,n){const c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.setAttribute('role','img');c.setAttribute('aria-label','Hoja '+n+' de '+D.p);
+ const g=c.getContext('2d');g.drawImage(im,0,0);g.save();g.translate(c.width/2,c.height/2);g.rotate(-.12);g.globalAlpha=.16;g.fillStyle='#1f5e7a';g.font='600 24px sans-serif';g.textAlign='center';
+ for(let y=-c.height;y<c.height;y+=260)g.fillText('Consulta: '+hoy()+' · © Víctor Hugo Ramírez Salgado',(y%3)*60,y);g.restore();$('m').append(c)}
+$('f').onsubmit=async ev=>{ev.preventDefault();$('e').textContent='';$('b').disabled=true;$('b').textContent='Abriendo…';
+ try{D=await(await fetch('d.json')).json();const t=$('k').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  const r=await crypto.subtle.importKey('raw',new TextEncoder().encode(t),'PBKDF2',false,['deriveKey']);
+  K=await crypto.subtle.deriveKey({name:'PBKDF2',salt:hex(D.s),iterations:D.n,hash:'SHA-256'},r,{name:'AES-GCM',length:256},false,['decrypt']);
+  const p=await hoja(1);$('k').value='';$('f').remove();$('m').hidden=false;pinta(p,1);for(let n=2;n<=D.p;n++)pinta(await hoja(n),n)}
+ catch(x){if($('e')){$('e').textContent=x.name==='OperationError'?'Clave incorrecta. Revísela e intente de nuevo.':'No se pudo cargar. Revise su conexión e intente de nuevo.';$('b').disabled=false;$('b').textContent='Entrar'}}};
+for(const v of['contextmenu','copy','cut','dragstart'])document.addEventListener(v,e=>{if(e.target.id!=='k')e.preventDefault()});
+const o=x=>document.body.classList.toggle('o',x);document.addEventListener('visibilitychange',()=>o(document.hidden));addEventListener('blur',()=>o(true));addEventListener('focus',()=>o(false));
+</script></body></html>
